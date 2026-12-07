@@ -2,9 +2,9 @@ import { normalizeScannedReceipt } from '../../src/lib/ocr-parser';
 
 interface Env {
   GEMINI_API_KEY?: string;
-  GROQ_API_KEY?: string;
+  OPENROUTER_API_KEY?: string;
   GEMINI_MODEL?: string;
-  GROQ_MODEL?: string;
+  OPENROUTER_MODEL?: string;
 }
 
 interface PagesContext {
@@ -144,13 +144,13 @@ async function callGemini(
   return { status: 200, data: extractJsonObject(rawText) };
 }
 
-async function callGroq(
+async function callOpenRouter(
   apiKey: string,
   model: string,
   imageBase64: string,
   mimeType: string
 ): Promise<{ status: number; data?: unknown }> {
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -219,11 +219,11 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     );
   }
 
-  if (!env.GEMINI_API_KEY && !env.GROQ_API_KEY) {
+  if (!env.GEMINI_API_KEY && !env.OPENROUTER_API_KEY) {
     return jsonResponse(
       {
         error: 'API_KEY_MISSING',
-        message: 'Server belum memiliki GEMINI_API_KEY atau GROQ_API_KEY.',
+        message: 'Server belum memiliki GEMINI_API_KEY atau OPENROUTER_API_KEY.',
       },
       503
     );
@@ -283,16 +283,16 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     }
   }
 
-  // 2. Fallback: Groq Vision
-  if (env.GROQ_API_KEY) {
-    const groqModel = env.GROQ_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct';
+  // 2. Fallback: OpenRouter Vision
+  if (env.OPENROUTER_API_KEY) {
+    const openRouterModel = env.OPENROUTER_MODEL || 'qwen/qwen2.5-vl-72b-instruct:free';
     try {
-      const result = await callGroq(env.GROQ_API_KEY, groqModel, imageBase64, mimeType);
+      const result = await callOpenRouter(env.OPENROUTER_API_KEY, openRouterModel, imageBase64, mimeType);
       if (result.status === 200 && result.data) {
         return jsonResponse({
           ok: true,
-          provider: 'groq',
-          receipt: normalizeScannedReceipt(result.data, 'groq'),
+          provider: 'openrouter',
+          receipt: normalizeScannedReceipt(result.data, 'openrouter'),
         });
       }
       if (result.status === 429) {

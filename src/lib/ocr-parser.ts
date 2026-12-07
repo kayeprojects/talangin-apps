@@ -29,11 +29,11 @@ function toIntRupiah(value: unknown, fallback = 0): number {
 }
 
 /**
- * Normalizes raw JSON returned by Gemini or Groq Vision into a validated `ScannedReceipt`.
+ * Normalizes raw JSON returned by Gemini or OpenRouter Vision into a validated `ScannedReceipt`.
  */
 export function normalizeScannedReceipt(
   raw: unknown,
-  provider: 'gemini' | 'groq' | 'sample'
+  provider: 'gemini' | 'openrouter' | 'sample'
 ): ScannedReceipt {
   const obj = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
 

@@ -8,7 +8,7 @@ export interface ScanReceiptError extends Error {
 
 interface ScanApiResponse {
   ok?: boolean;
-  provider?: 'gemini' | 'groq';
+  provider?: 'gemini' | 'openrouter';
   receipt?: unknown;
   error?: string;
   message?: string;
@@ -44,7 +44,7 @@ export async function scanReceiptViaApi(
             : res.status === 429
               ? 'Lagi rame nih! Kuota scan sebentar penuh, coba lagi 1 menit lagi atau input manual dulu.'
               : res.status === 503
-                ? 'API key Gemini/Groq belum dipasang di server. Pakai "Coba Struk Contoh" untuk tes alurnya.'
+                ? 'API key Gemini/OpenRouter belum dipasang di server. Pakai "Coba Struk Contoh" untuk tes alurnya.'
                 : 'Gagal membaca struk. Pastikan foto terang dan tidak blur.')
       );
       err.code = data.error;
@@ -52,7 +52,7 @@ export async function scanReceiptViaApi(
       throw err;
     }
 
-    const provider = data.provider === 'groq' ? 'groq' : 'gemini';
+    const provider = data.provider === 'openrouter' ? 'openrouter' : 'gemini';
     return normalizeScannedReceipt(data.receipt, provider);
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') {

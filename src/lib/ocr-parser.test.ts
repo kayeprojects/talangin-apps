@@ -49,7 +49,7 @@ describe('reconcileReceiptMath', () => {
         discount: 0,
         grandTotal: 92400,
       },
-      'groq'
+      'openrouter'
     );
 
     const rec = reconcileReceiptMath(receipt);

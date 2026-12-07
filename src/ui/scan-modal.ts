@@ -119,8 +119,8 @@ export function renderScanModal(
                   ${icons.sparkle} Hasil dari ${
                     receipt.provider === 'gemini'
                       ? 'Gemini AI'
-                      : receipt.provider === 'groq'
-                        ? 'Groq Vision'
+                      : receipt.provider === 'openrouter'
+                        ? 'OpenRouter Vision'
                         : 'Struk Contoh'
                   }
                 </span>

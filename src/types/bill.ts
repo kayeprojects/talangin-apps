@@ -94,5 +94,5 @@ export interface ScannedReceipt {
   discount: number;
   grandTotal: number;
   confidenceNotes?: string;
-  provider: 'gemini' | 'groq' | 'sample';
+  provider: 'gemini' | 'openrouter' | 'sample';
 }
