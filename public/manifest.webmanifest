@@ -1,0 +1,18 @@
+{
+  "name": "Talangin — Patungan Sat-Set, Anti Drama",
+  "short_name": "Talangin",
+  "description": "Aplikasi split bill modern buat Gen-Z Indonesia. Scan struk pakai AI, bagi rata atau per item lengkap dengan PB1, service charge, dan kirim tagihan ke WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#10B981",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
