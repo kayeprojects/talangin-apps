@@ -36,92 +36,95 @@ export function renderHomeView(
     }
   }
 
-  const recentBills = bills.slice(0, 4);
+  const recentBills = bills.slice(0, 6);
 
   container.innerHTML = `
-    <div class="page-enter space-y-5">
-      ${
-        outstandingTotal > 0
-          ? `
-        <section class="rounded-2xl border border-emerald-200 bg-brand-soft/70 p-4">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-emerald-900/70">Belum Balik ke Kamu</p>
-              <p class="mt-0.5 text-2xl font-extrabold text-emerald-950 tabular-nums">${formatRupiah(outstandingTotal)}</p>
-              <p class="mt-0.5 text-xs font-medium text-emerald-900">Dari ${outstandingPeopleCount} orang yang belum bayar</p>
+    <div class="page-enter grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+      <!-- Left Column: Outstanding, Hero, Quick Categories -->
+      <div class="space-y-5 lg:col-span-5">
+        ${
+          outstandingTotal > 0
+            ? `
+          <section class="rounded-2xl border border-emerald-200 bg-brand-soft/70 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-900/70">Belum Balik ke Kamu</p>
+                <p class="mt-0.5 text-2xl font-extrabold text-emerald-950 tabular-nums">${formatRupiah(outstandingTotal)}</p>
+                <p class="mt-0.5 text-xs font-medium text-emerald-900">Dari ${outstandingPeopleCount} orang yang belum bayar</p>
+              </div>
+              <button type="button" data-action="view-all" class="pressable rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-900 shadow-xs border border-emerald-200">
+                Cek Tagihan
+              </button>
             </div>
-            <button type="button" data-action="view-all" class="pressable rounded-xl bg-white px-3 py-2 text-xs font-bold text-emerald-900 shadow-xs border border-emerald-200">
-              Cek Tagihan
+          </section>
+        `
+            : ''
+        }
+
+        <!-- Hero Actions -->
+        <section class="rounded-3xl bg-ink p-5 sm:p-6 text-white shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-lime-accent px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
+                ${icons.sparkle} AI Struk Parser
+              </span>
+              <h2 class="mt-2.5 text-xl sm:text-2xl font-extrabold leading-snug">
+                Foto struk, beres dalam hitungan detik.
+              </h2>
+              <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-zinc-300">
+                Otomatis baca menu, PB1, service charge, &amp; diskon. Tinggal tap siapa pesan apa.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <button
+              type="button"
+              data-action="scan"
+              class="pressable hover-lift flex items-center justify-center gap-2 rounded-2xl bg-lime-accent px-4 py-3.5 text-sm font-extrabold text-ink"
+            >
+              ${icons.camera}
+              <span>Scan Struk AI</span>
+            </button>
+            <button
+              type="button"
+              data-action="manual"
+              class="pressable flex items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-800/80 px-4 py-3.5 text-sm font-bold text-white"
+            >
+              ${icons.plus}
+              <span>Catat Manual</span>
             </button>
           </div>
         </section>
-      `
-          : ''
-      }
 
-      <!-- Hero Actions -->
-      <section class="rounded-3xl bg-ink p-5 text-white shadow-sm">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center gap-1 rounded-full bg-lime-accent px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
-              ${icons.sparkle} AI Struk Parser
-            </span>
-            <h2 class="mt-2.5 text-xl font-extrabold leading-snug">
-              Foto struk, beres dalam hitungan detik.
-            </h2>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-300">
-              Otomatis baca menu, PB1, service charge, &amp; diskon. Tinggal tap siapa pesan apa.
-            </p>
+        <!-- Quick Presets -->
+        <section>
+          <div class="mb-2.5 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink">Mulai Cepat</h3>
+            <span class="text-xs font-medium text-ink-muted">Pilih kategori</span>
           </div>
-        </div>
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
+            ${QUICK_CATEGORIES.map(
+              (item) => `
+              <button
+                type="button"
+                data-category="${item.category}"
+                data-preset="${escapeHtml(item.preset)}"
+                class="pressable hover-lift flex items-center gap-3 rounded-2xl border border-border bg-surface p-3.5 text-left"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-subtle text-lg" aria-hidden="true">${item.emoji}</span>
+                <span class="text-sm font-bold text-ink">${escapeHtml(item.label)}</span>
+              </button>
+            `
+            ).join('')}
+          </div>
+        </section>
+      </div>
 
-        <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <button
-            type="button"
-            data-action="scan"
-            class="pressable hover-lift flex items-center justify-center gap-2 rounded-2xl bg-lime-accent px-4 py-3.5 text-sm font-extrabold text-ink"
-          >
-            ${icons.camera}
-            <span>Scan Struk AI</span>
-          </button>
-          <button
-            type="button"
-            data-action="manual"
-            class="pressable flex items-center justify-center gap-2 rounded-2xl border border-zinc-700 bg-zinc-800/80 px-4 py-3.5 text-sm font-bold text-white"
-          >
-            ${icons.plus}
-            <span>Catat Manual</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Quick Presets -->
-      <section>
-        <div class="mb-2.5 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-ink">Mulai Cepat</h3>
-          <span class="text-xs font-medium text-ink-muted">Pilih kategori</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          ${QUICK_CATEGORIES.map(
-            (item) => `
-            <button
-              type="button"
-              data-category="${item.category}"
-              data-preset="${escapeHtml(item.preset)}"
-              class="pressable hover-lift flex items-center gap-3 rounded-2xl border border-border bg-surface p-3.5 text-left"
-            >
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-subtle text-lg" aria-hidden="true">${item.emoji}</span>
-              <span class="text-sm font-bold text-ink">${escapeHtml(item.label)}</span>
-            </button>
-          `
-          ).join('')}
-        </div>
-      </section>
-
-      <!-- Recent Bills -->
-      <section>
-        <div class="mb-3 flex items-center justify-between">
-          <h3 class="text-sm font-bold text-ink">Patungan Terbaru</h3>
+      <!-- Right Column: Recent Bills -->
+      <section class="lg:col-span-7 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-extrabold text-ink">Patungan Terbaru</h3>
           ${
             bills.length > 0
               ? `<button type="button" data-action="view-all" class="text-xs font-bold text-brand hover:underline">Lihat semua (${bills.length})</button>`
@@ -132,31 +135,35 @@ export function renderHomeView(
         ${
           recentBills.length === 0
             ? `
-          <div class="rounded-3xl border border-dashed border-zinc-300 bg-surface p-6 text-center">
+          <div class="rounded-3xl border border-dashed border-zinc-300 bg-surface p-8 sm:p-10 text-center">
             <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-subtle text-ink-muted">
               ${icons.receipt}
             </div>
             <p class="mt-3 text-sm font-bold text-ink">Belum ada patungan nih</p>
-            <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+            <p class="mt-1 text-xs leading-relaxed text-ink-muted max-w-xs mx-auto">
               Foto struk atau catat manual biar gak ada yang lupa bayar.
             </p>
             <button
               type="button"
               data-action="load-sample"
-              class="pressable mt-4 inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-subtle px-3.5 py-2 text-xs font-bold text-ink"
+              class="pressable mt-4 inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-subtle px-4 py-2.5 text-xs font-bold text-ink"
             >
               ${icons.sparkle} Coba Data Contoh
             </button>
           </div>
         `
             : `
-          <div class="space-y-2.5">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             ${recentBills
               .map((bill) => {
                 const calc = calculateBill(bill);
                 const paidCount = calc.breakdowns.filter((b) => b.paid).length;
                 const totalCount = calc.breakdowns.length;
                 const allPaid = totalCount > 0 && paidCount === totalCount;
+                const dateLabel = new Date(bill.createdAt).toLocaleDateString('id-ID', {
+                  day: 'numeric',
+                  month: 'short',
+                });
                 return `
                   <button
                     type="button"
@@ -166,7 +173,7 @@ export function renderHomeView(
                     <div class="min-w-0">
                       <p class="truncate text-sm font-bold text-ink">${escapeHtml(bill.name)}</p>
                       <p class="mt-0.5 text-xs font-medium text-ink-muted tabular-nums">
-                        ${formatRupiah(calc.grandTotal)} • ${paidCount}/${totalCount} lunas
+                        ${formatRupiah(calc.grandTotal)} • ${paidCount}/${totalCount} lunas • ${escapeHtml(dateLabel)}
                       </p>
                     </div>
                     <span class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${

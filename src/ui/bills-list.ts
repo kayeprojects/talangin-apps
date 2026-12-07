@@ -46,17 +46,17 @@ export function renderBillsListView(
           </button>
         </div>
 
-        <div class="space-y-2.5">
+        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <input
             type="search"
             id="billsSearchInput"
             value="${escapeHtml(query)}"
             placeholder="Cari nama patungan..."
             aria-label="Cari nama patungan"
-            class="w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink placeholder:text-zinc-400 focus:border-brand focus:outline-none"
+            class="w-full md:max-w-sm rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-ink placeholder:text-zinc-400 focus:border-brand focus:outline-none"
           />
 
-          <div class="flex gap-2" role="tablist" aria-label="Filter status tagihan">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter status tagihan">
             ${(
               [
                 { key: 'all', label: 'Semua' },
@@ -94,7 +94,7 @@ export function renderBillsListView(
           </div>
         `
             : `
-          <div class="space-y-2.5">
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             ${filtered
               .map((bill) => {
                 const calc = calculateBill(bill);

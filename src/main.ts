@@ -42,15 +42,17 @@ function renderShell(): void {
   const activeNav =
     currentRoute.name === 'bills' || currentRoute.name === 'detail'
       ? 'bills'
-      : currentRoute.name === 'home'
-        ? 'home'
-        : '';
+      : currentRoute.name === 'create'
+        ? 'create'
+        : currentRoute.name === 'home'
+          ? 'home'
+          : '';
 
   app.innerHTML = `
-    <div class="min-h-dvh bg-canvas">
-      <div class="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-canvas sm:border-x sm:border-border">
-        <!-- Sticky Top Header -->
-        <header class="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-canvas/90 px-4 py-3.5 backdrop-blur-md">
+    <div class="flex min-h-dvh flex-col bg-canvas">
+      <!-- Sticky Responsive Top Header -->
+      <header class="sticky top-0 z-30 border-b border-border bg-canvas/90 backdrop-blur-md">
+        <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <div class="flex items-center gap-2.5">
             ${
               showBack
@@ -64,97 +66,149 @@ function renderShell(): void {
                 ${icons.back}
               </button>
             `
-                : `
-              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white shadow-xs" aria-hidden="true">
+                : ''
+            }
+            <button
+              type="button"
+              id="headerBrandBtn"
+              class="pressable flex items-center gap-2.5 text-left"
+            >
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white shadow-xs" aria-hidden="true">
                 T
               </span>
-            `
-            }
-            <div>
-              <h1 class="text-base font-extrabold tracking-tight text-ink leading-none">Talangin</h1>
-              <p class="mt-0.5 text-[11px] font-semibold text-ink-muted">Patungan sat-set, anti drama</p>
-            </div>
+              <div>
+                <h1 class="text-base font-extrabold tracking-tight text-ink leading-none">Talangin</h1>
+                <p class="mt-0.5 text-[11px] font-semibold text-ink-muted">Patungan sat-set, anti drama</p>
+              </div>
+            </button>
           </div>
+
+          ${
+            currentRoute.name !== 'shared'
+              ? `
+            <nav aria-label="Navigasi desktop" class="hidden md:flex items-center gap-1 rounded-full border border-border bg-surface p-1">
+              <button
+                type="button"
+                data-desktop-nav="home"
+                class="pressable rounded-full px-4 py-1.5 text-xs font-extrabold ${
+                  activeNav === 'home' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                }"
+              >
+                Beranda
+              </button>
+              <button
+                type="button"
+                data-desktop-nav="bills"
+                class="pressable rounded-full px-4 py-1.5 text-xs font-extrabold ${
+                  activeNav === 'bills' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                }"
+              >
+                Tagihan
+              </button>
+              <button
+                type="button"
+                data-desktop-nav="create"
+                class="pressable rounded-full px-4 py-1.5 text-xs font-extrabold ${
+                  activeNav === 'create' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                }"
+              >
+                Catat Manual
+              </button>
+            </nav>
+          `
+              : ''
+          }
 
           <button
             type="button"
             id="headerScanBtn"
             aria-label="Scan Struk AI"
-            class="pressable inline-flex items-center gap-1.5 rounded-full bg-lime-accent px-3 py-1.5 text-xs font-extrabold text-ink"
+            class="pressable inline-flex items-center gap-1.5 rounded-full bg-lime-accent px-3.5 py-2 text-xs font-extrabold text-ink shadow-xs"
           >
             ${icons.scan}
-            <span>Scan</span>
+            <span class="sm:hidden">Scan</span>
+            <span class="hidden sm:inline">Scan Struk AI</span>
           </button>
-        </header>
+        </div>
+      </header>
 
-        <!-- Accessible Live Toast -->
-        <div
-          id="toastBanner"
-          role="status"
-          aria-live="polite"
-          data-open="false"
-          class="toast-banner fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl px-4 py-3 text-center text-sm font-semibold text-white shadow-lg"
-        ></div>
+      <!-- Accessible Live Toast -->
+      <div
+        id="toastBanner"
+        role="status"
+        aria-live="polite"
+        data-open="false"
+        class="toast-banner fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl px-4 py-3 text-center text-sm font-semibold text-white shadow-lg"
+      ></div>
 
-        <!-- Main View Content -->
-        <main id="pageContent" class="flex-1 px-4 py-4 pb-24"></main>
+      <!-- Main View Content -->
+      <main id="pageContent" class="mx-auto w-full max-w-6xl flex-1 px-4 py-5 pb-24 sm:px-6 md:py-8 md:pb-12 lg:px-8"></main>
 
-        <!-- Bottom Navigation Bar -->
-        ${
-          currentRoute.name !== 'shared'
-            ? `
-          <nav aria-label="Navigasi utama" class="safe-pb fixed bottom-0 left-1/2 z-30 grid w-full max-w-md -translate-x-1/2 grid-cols-3 border-t border-border bg-surface/95 backdrop-blur-md">
-            <button
-              type="button"
-              data-nav="home"
-              class="pressable flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold ${
-                activeNav === 'home' ? 'text-brand' : 'text-ink-muted'
-              }"
-            >
-              ${icons.home}
-              <span>Home</span>
-            </button>
-            <button
-              type="button"
-              data-nav="scan"
-              class="pressable flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-extrabold text-ink"
-            >
-              <span class="flex h-7 w-12 items-center justify-center rounded-full bg-lime-accent text-ink">
-                ${icons.camera}
-              </span>
-              <span>Scan AI</span>
-            </button>
-            <button
-              type="button"
-              data-nav="bills"
-              class="pressable flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold ${
-                activeNav === 'bills' ? 'text-brand' : 'text-ink-muted'
-              }"
-            >
-              ${icons.receipt}
-              <span>Tagihan</span>
-            </button>
-          </nav>
-        `
-            : ''
-        }
+      <!-- Mobile Bottom Navigation Bar -->
+      ${
+        currentRoute.name !== 'shared'
+          ? `
+        <nav aria-label="Navigasi utama" class="safe-pb md:hidden fixed bottom-0 left-0 right-0 z-30 grid w-full grid-cols-3 border-t border-border bg-surface/95 backdrop-blur-md">
+          <button
+            type="button"
+            data-nav="home"
+            class="pressable flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold ${
+              activeNav === 'home' ? 'text-brand' : 'text-ink-muted'
+            }"
+          >
+            ${icons.home}
+            <span>Home</span>
+          </button>
+          <button
+            type="button"
+            data-nav="scan"
+            class="pressable flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-extrabold text-ink"
+          >
+            <span class="flex h-7 w-12 items-center justify-center rounded-full bg-lime-accent text-ink">
+              ${icons.camera}
+            </span>
+            <span>Scan AI</span>
+          </button>
+          <button
+            type="button"
+            data-nav="bills"
+            class="pressable flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-bold ${
+              activeNav === 'bills' ? 'text-brand' : 'text-ink-muted'
+            }"
+          >
+            ${icons.receipt}
+            <span>Tagihan</span>
+          </button>
+        </nav>
+      `
+          : ''
+      }
 
-        <!-- Modal Mount -->
-        <div id="modalRoot"></div>
-      </div>
+      <!-- Modal Mount -->
+      <div id="modalRoot"></div>
     </div>
   `;
 
-  document.getElementById('headerBackBtn')?.addEventListener('click', () => {
+  const goHome = () => {
     if (currentRoute.name === 'shared') {
       window.location.hash = '';
-      navigate({ name: 'home' });
-      return;
     }
     navigate({ name: 'home' });
-  });
+  };
+
+  document.getElementById('headerBackBtn')?.addEventListener('click', goHome);
+  document.getElementById('headerBrandBtn')?.addEventListener('click', goHome);
 
   document.getElementById('headerScanBtn')?.addEventListener('click', openScanModal);
+
+  app.querySelectorAll<HTMLButtonElement>('[data-desktop-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.desktopNav;
+      if (target === 'home') navigate({ name: 'home' });
+      else if (target === 'bills') navigate({ name: 'bills' });
+      else if (target === 'create') navigate({ name: 'create' });
+    });
+  });
 
   app.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
